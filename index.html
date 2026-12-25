@@ -28,7 +28,7 @@ li p{color:var(--mut);margin-top:6px}
 <div class="hero"><div><h1>Las ventas de tu tienda, listas para tu contabilidad</h1>
 <p>Finix es el programa con el que tu contador lleva tu contabilidad y tus impuestos. Con tu permiso, lee lo que vendes en Mercado Libre y estima las retenciones de ISR e IVA antes de que cierre el mes.</p></div>
 <figure><img src="panel.webp" width="1824" height="1610" alt="Pantalla de Finix con las ventas del mes, el ISR y el IVA retenidos estimados, la comisión, las ventas por día y la constancia de retenciones estimada"><figcaption>Pantalla de Finix con datos de ejemplo.</figcaption></figure></div></header>
-<section class="b aviso"><div><h2>¿Acabas de aceptar el permiso en Mercado Libre?</h2>
+<section class="b aviso" id="regreso" hidden><div><h2>¿Acabas de aceptar el permiso en Mercado Libre?</h2>
 <p>Falta un paso. Copia completa la dirección que aparece arriba en tu navegador y mándasela enseguida a tu contador, porque vence en pocos minutos. Con ella termina de conectar tu tienda.</p></div></section>
 <main><section class="b"><h2>Cómo se conecta una tienda</h2>
 <ol><li><h3>Tu contador te manda un enlace</h3><p>Es un enlace de Mercado Libre, hecho solo para tu empresa. Vale 24 horas.</p></li>
@@ -38,6 +38,9 @@ li p{color:var(--mut);margin-top:6px}
 <ul><li><h3>Solo lee</h3><p>No publica, no cambia precios, no contesta mensajes y no mueve dinero.</p></li>
 <li><h3>Usa lo necesario para tus impuestos</h3><p>Importe, fecha, comisión y devoluciones de cada venta. No guarda los datos de tus compradores.</p></li>
 <li><h3>Cada empresa va por separado</h3><p>Tus ventas se guardan aparte de las de otros clientes y solo las consulta tu despacho contable.</p></li>
-<li><h3>Tú decides hasta cuándo</h3><p>Puedes retirar el permiso desde tu cuenta de Mercado Libre, o pedirle a tu contador que desconecte la tienda.</p></li></ul></section></main>
+<li><h3>Tú decides hasta cuándo</h3><p>Puedes retirar el permiso desde tu cuenta de Mercado Libre, o pedirle a tu contador que desconecte la tienda.</p></li></ul></section><section class="b" style="padding-top:0" id="privacidad"><h2>Privacidad</h2>
+<p>Finix consulta los datos de la tienda solo después de que el vendedor lo autoriza en Mercado Libre, y los usa únicamente para llevar su contabilidad y estimar sus impuestos. No los vende ni los usa para publicidad.</p>
+<p>El vendedor puede pedir a su despacho contable que desconecte la tienda y borre las ventas guardadas. Al retirar el permiso desde Mercado Libre, Finix deja de poder consultarla.</p></section></main>
 <footer class="b fin"><p>Finix by IA Contadores, México. Finix es un programa independiente; Mercado Libre es una marca de su respectivo titular. Las retenciones que muestra son estimadas; las definitivas son las de la constancia que emite Mercado Libre.</p></footer>
+<script>if(new URLSearchParams(location.search).has('code'))document.getElementById('regreso').hidden=false</script>
 </body></html>
