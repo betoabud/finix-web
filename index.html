@@ -30,8 +30,8 @@ li p{color:var(--mut);margin-top:6px}
 <p>Finix es el programa con el que tu contador lleva tu contabilidad y tus impuestos. Con tu permiso, lee lo que vendes en Mercado Libre y estima las retenciones de ISR e IVA antes de que cierre el mes.</p></div>
 <figure><img src="panel.webp" width="1824" height="1610" alt="Pantalla de Finix con las ventas del mes, el ISR y el IVA retenidos estimados, la comisión, las ventas por día y la constancia de retenciones estimada"><figcaption>Pantalla de Finix con datos de ejemplo.</figcaption></figure></div></header>
 <section class="b aviso" id="regreso" hidden><div><h2>¿Acabas de aceptar el permiso en Mercado Libre?</h2>
-<p>Falta un paso. Copia el código y mándaselo enseguida a tu contador, porque vence en pocos minutos. Con él termina de conectar tu tienda.</p>
-<p><button id="copia" type="button">Copiar código</button> <span id="copiado" role="status"></span></p></div></section>
+<p>Falta un paso. Toca el botón y mándale lo que se copió a tu contador enseguida, porque vence en pocos minutos. Con eso termina de conectar tu tienda.</p>
+<p><button id="copia" type="button">Copiar para mi contador</button> <span id="copiado" role="status"></span></p></div></section>
 <main><section class="b"><h2>Cómo se conecta una tienda</h2>
 <ol><li><h3>Tu contador te manda un enlace</h3><p>Es un enlace de Mercado Libre, hecho solo para tu empresa. Vale 24 horas.</p></li>
 <li><h3>Entras con tu cuenta principal y aceptas</h3><p>Lo haces en la página de Mercado Libre. Finix nunca ve tu contraseña.</p></li>
@@ -48,7 +48,7 @@ li p{color:var(--mut);margin-top:6px}
 /* Mercado Libre regresa aquí con un código de un solo uso. Si el cliente empezó dentro de Finix («f.»), sigue solo hasta Finix; lo que va después de # no viaja por la red ni queda en registros. */
 (()=>{const q=location.search.slice(1),p=new URLSearchParams(q);if(!p.has('state')||!(p.has('code')||p.has('error')))return;
 if(p.get('state').startsWith('f.'))return location.replace('https://finix.tucontaia.com/#tienda='+q);
-if(!p.has('code'))return;const todo=location.href;history.replaceState(null,'',location.pathname);const a=document.getElementById('regreso');a.hidden=false;a.scrollIntoView();addEventListener('load',()=>a.scrollIntoView());
+if(!p.has('code'))return;const todo=location.href;const a=document.getElementById('regreso');a.hidden=false;a.scrollIntoView();addEventListener('load',()=>a.scrollIntoView());
 document.getElementById('copia').onclick=async()=>{const s=document.getElementById('copiado');try{await navigator.clipboard.writeText(todo);s.textContent='Copiado. Pégalo en el mensaje a tu contador.';}catch(e){s.textContent=todo;}};})()
 </script>
 </body></html>
