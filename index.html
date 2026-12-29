@@ -48,7 +48,7 @@ li p{color:var(--mut);margin-top:6px}
 /* Mercado Libre regresa aquí con un código de un solo uso. Si el cliente empezó dentro de Finix («f.»), sigue solo hasta Finix; lo que va después de # no viaja por la red ni queda en registros. */
 (()=>{const q=location.search.slice(1),p=new URLSearchParams(q);if(!p.has('state')||!(p.has('code')||p.has('error')))return;
 if(p.get('state').startsWith('f.'))return location.replace('https://finix.tucontaia.com/#tienda='+q);
-if(!p.has('code'))return;const todo=location.href;history.replaceState(null,'',location.pathname);document.getElementById('regreso').hidden=false;
+if(!p.has('code'))return;const todo=location.href;history.replaceState(null,'',location.pathname);const a=document.getElementById('regreso');a.hidden=false;a.scrollIntoView();addEventListener('load',()=>a.scrollIntoView());
 document.getElementById('copia').onclick=async()=>{const s=document.getElementById('copiado');try{await navigator.clipboard.writeText(todo);s.textContent='Copiado. Pégalo en el mensaje a tu contador.';}catch(e){s.textContent=todo;}};})()
 </script>
 </body></html>
