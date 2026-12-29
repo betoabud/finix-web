@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX"><head><meta charset="utf-8"><title>Finix para vendedores</title>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Finix para vendedores</title>
 <meta name="claude:search" content="Página de presentación de Finix, programa de contabilidad para despachos mexicanos. Explica cómo lee las ventas de una tienda de Mercado Libre con permiso del vendedor, qué datos usa y qué hacer después de aceptar. Azul noche con naranja y una captura del programa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&display=swap">
@@ -23,13 +23,15 @@ ul{grid-template-columns:repeat(2,minmax(0,1fr))}ul li{border-top:1px solid var(
 li p{color:var(--mut);margin-top:6px}
 .fin{background:var(--noche);color:#d3daea;font-size:15px}.fin p{margin:0}
 @media(max-width:820px){.hero,ol,ul{grid-template-columns:minmax(0,1fr)}}
+#copia{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:10px;background:var(--noche);color:#fff;cursor:pointer}#copiado{overflow-wrap:anywhere}
 </style></head><body>
 <header class="b top"><div class="marca"><img src="logo.png" alt="">Finix</div>
 <div class="hero"><div><h1>Las ventas de tu tienda, listas para tu contabilidad</h1>
 <p>Finix es el programa con el que tu contador lleva tu contabilidad y tus impuestos. Con tu permiso, lee lo que vendes en Mercado Libre y estima las retenciones de ISR e IVA antes de que cierre el mes.</p></div>
 <figure><img src="panel.webp" width="1824" height="1610" alt="Pantalla de Finix con las ventas del mes, el ISR y el IVA retenidos estimados, la comisión, las ventas por día y la constancia de retenciones estimada"><figcaption>Pantalla de Finix con datos de ejemplo.</figcaption></figure></div></header>
 <section class="b aviso" id="regreso" hidden><div><h2>¿Acabas de aceptar el permiso en Mercado Libre?</h2>
-<p>Falta un paso. Copia completa la dirección que aparece arriba en tu navegador y mándasela enseguida a tu contador, porque vence en pocos minutos. Con ella termina de conectar tu tienda.</p></div></section>
+<p>Falta un paso. Copia el código y mándaselo enseguida a tu contador, porque vence en pocos minutos. Con él termina de conectar tu tienda.</p>
+<p><button id="copia" type="button">Copiar código</button> <span id="copiado" role="status"></span></p></div></section>
 <main><section class="b"><h2>Cómo se conecta una tienda</h2>
 <ol><li><h3>Tu contador te manda un enlace</h3><p>Es un enlace de Mercado Libre, hecho solo para tu empresa. Vale 24 horas.</p></li>
 <li><h3>Entras con tu cuenta principal y aceptas</h3><p>Lo haces en la página de Mercado Libre. Finix nunca ve tu contraseña.</p></li>
@@ -42,5 +44,11 @@ li p{color:var(--mut);margin-top:6px}
 <p>Finix consulta los datos de la tienda solo después de que el vendedor lo autoriza en Mercado Libre, y los usa únicamente para llevar su contabilidad y estimar sus impuestos. No los vende ni los usa para publicidad.</p>
 <p>El vendedor puede pedir a su despacho contable que desconecte la tienda y borre las ventas guardadas. Al retirar el permiso desde Mercado Libre, Finix deja de poder consultarla.</p></section></main>
 <footer class="b fin"><p>Finix by IA Contadores, México. Finix es un programa independiente; Mercado Libre es una marca de su respectivo titular. Las retenciones que muestra son estimadas; las definitivas son las de la constancia que emite Mercado Libre.</p></footer>
-<script>if(new URLSearchParams(location.search).has('code'))document.getElementById('regreso').hidden=false</script>
+<script>
+/* Mercado Libre regresa aquí con un código de un solo uso. Si el cliente empezó dentro de Finix («f.»), sigue solo hasta Finix; lo que va después de # no viaja por la red ni queda en registros. */
+(()=>{const q=location.search.slice(1),p=new URLSearchParams(q);if(!p.has('state')||!(p.has('code')||p.has('error')))return;
+if(p.get('state').startsWith('f.'))return location.replace('https://finix.tucontaia.com/#tienda='+q);
+if(!p.has('code'))return;const todo=location.href;history.replaceState(null,'',location.pathname);document.getElementById('regreso').hidden=false;
+document.getElementById('copia').onclick=async()=>{const s=document.getElementById('copiado');try{await navigator.clipboard.writeText(todo);s.textContent='Copiado. Pégalo en el mensaje a tu contador.';}catch(e){s.textContent=todo;}};})()
+</script>
 </body></html>
